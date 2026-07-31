@@ -67,6 +67,12 @@
       "skillPath": "skills/minimalist-skill/SKILL.md",
       "computedHash": "08873a3131d3be27bef9bf3304b310b16b44ca6e3561aebe532797be3443f6bd"
     },
+    "nano-banana": {
+      "source": "kkoppenhaver/cc-nano-banana",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "27ab9a7a1d99c8a0040bb5e739c7544881996415b43b2084eb8b8befbd573000"
+    },
     "redesign-existing-projects": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
