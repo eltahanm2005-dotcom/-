@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano Banana Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-emoji">🍌</span>
+      <div>
+        <h1>Nano Banana Studio</h1>
+        <p>Prompt-to-image generation and editing, powered by Gemini's Nano Banana models.</p>
+      </div>
+    </div>
+    <div id="api-key-warning" class="warning hidden">
+      No <code>GEMINI_API_KEY</code> configured on the server. Set it in your environment and restart the app.
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <form id="generate-form">
+        <label class="field">
+          <span>Prompt</span>
+          <textarea id="prompt" rows="4" placeholder="Describe the image you want to create or how you'd like to edit the reference images below..." required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Model</span>
+          <select id="model"></select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Aspect ratio</span>
+            <select id="aspect-ratio">
+              <option value="">Auto</option>
+              <option value="1:1">1:1</option>
+              <option value="2:3">2:3</option>
+              <option value="3:2">3:2</option>
+              <option value="3:4">3:4</option>
+              <option value="4:3">4:3</option>
+              <option value="4:5">4:5</option>
+              <option value="5:4">5:4</option>
+              <option value="9:16">9:16</option>
+              <option value="16:9" selected>16:9</option>
+              <option value="21:9">21:9</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Image size</span>
+            <select id="image-size">
+              <option value="">Auto</option>
+              <option value="1K" selected>1K</option>
+              <option value="2K">2K</option>
+              <option value="4K">4K</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="checkbox-field">
+            <input type="checkbox" id="use-search" />
+            <span>Ground with Google Search</span>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="high-thinking" />
+            <span>High thinking level</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Reference images <small>(up to 14, optional)</small></span>
+          <input type="file" id="reference-images" accept="image/*" multiple />
+        </label>
+        <div id="reference-preview" class="thumb-row"></div>
+
+        <div class="field-row">
+          <button type="submit" id="generate-btn">Generate</button>
+          <button type="button" id="new-conversation-btn" class="secondary">New conversation</button>
+        </div>
+
+        <p id="continuation-note" class="note hidden">
+          Continuing conversation <code id="continuation-id"></code>. New prompts will edit the last generated image.
+        </p>
+      </form>
+    </section>
+
+    <section class="panel results">
+      <div id="status" class="status hidden"></div>
+      <div id="gallery" class="gallery">
+        <div class="empty-state">
+          <p>Your generated images will appear here.</p>
+          <p class="hint">Try: "A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish, sunbeams filtering through crystal-clear turquoise water."</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

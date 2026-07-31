@@ -1,0 +1,19 @@
+{
+  "name": "nano-banana-studio",
+  "version": "1.0.0",
+  "description": "A UI-complete web app for prototyping with Gemini's Nano Banana image generation and editing models.",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
